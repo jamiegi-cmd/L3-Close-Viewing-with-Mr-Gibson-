@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Critical Response Practice — AS91480 Level 3 English</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0e1117;--surface:#161b26;--surface2:#1e2535;--border:#2a3347;
+    --text:#e8eaf0;--muted:#7a8499;--accent:#4f9cf9;--gold:#f0c040;
+    --achieved:#3ecf8e;--merit:#4f9cf9;--excellence:#f0c040;--red:#f87171;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Source Sans 3',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.65}
+  header{background:var(--surface);border-bottom:1px solid var(--border);padding:0 2rem;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+  .logo{font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem}
+  .logo span{color:var(--accent);font-style:italic}
+  .standard-tag{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(240,192,64,.4);padding:3px 9px;border-radius:3px}
+  .progress-bar{height:3px;background:var(--border);position:sticky;top:60px;z-index:99}
+  .progress-fill{height:3px;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .5s ease;width:0%}
+  .screen{display:none}.screen.active{display:block;animation:fadeUp .4s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  .container{max-width:800px;margin:0 auto;padding:2.5rem 1.5rem 5rem}
+  .hero{min-height:calc(100vh - 63px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 1.5rem;background:radial-gradient(ellipse 55% 40% at 80% 20%,rgba(79,156,249,.07) 0%,transparent 60%),radial-gradient(ellipse 45% 45% at 15% 75%,rgba(240,192,64,.06) 0%,transparent 55%)}
+  .eyebrow{font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
+  h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;line-height:1.1;letter-spacing:-.02em;margin-bottom:1.2rem;max-width:700px}
+  h1 em{font-style:italic;color:var(--gold)}
+  .hero-sub{font-size:1rem;color:var(--muted);max-width:540px;margin:0 auto 2.5rem;font-weight:300;line-height:1.8}
+  .grade-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:700px;width:100%;margin-bottom:2.5rem;text-align:left}
+  .grade-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.2rem 1.3rem;border-top:3px solid transparent}
+  .grade-card.achieved{border-top-color:var(--achieved)}.grade-card.merit{border-top-color:var(--merit)}.grade-card.excellence{border-top-color:var(--excellence)}
+  .grade-name{font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem}
+  .grade-card.achieved .grade-name{color:var(--achieved)}.grade-card.merit .grade-name{color:var(--merit)}.grade-card.excellence .grade-name{color:var(--excellence)}
+  .grade-desc{font-size:.82rem;color:var(--muted);line-height:1.6}
+  h2{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;line-height:1.2;margin-bottom:.3rem}
+  .section-label{font-size:.65rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
+  .sub-heading{font-size:.9rem;color:var(--muted);margin-bottom:2rem;font-weight:300}
+  .explainer{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:1.3rem 1.5rem;margin-bottom:1.2rem;font-size:.9rem;line-height:1.75}
+  .explainer h3{font-family:'Playfair Display',serif;font-size:1rem;color:var(--accent);margin-bottom:.6rem}
+  .explainer.gold{border-left-color:var(--gold)}.explainer.gold h3{color:var(--gold)}
+  .explainer.green{border-left-color:var(--achieved)}.explainer.green h3{color:var(--achieved)}
+  .explainer.red{border-left-color:var(--red)}.explainer.red h3{color:var(--red)}
+  .explainer ul{padding-left:1.2rem}.explainer ul li{margin-bottom:.5rem;color:var(--muted)}.explainer ul li strong{color:var(--text)}
+  .tip-box{background:rgba(79,156,249,.07);border:1px solid rgba(79,156,249,.2);border-radius:8px;padding:1rem 1.3rem;margin-bottom:1.3rem;font-size:.87rem;display:flex;gap:.8rem;line-height:1.7;color:var(--muted)}
+  .tip-box strong{color:var(--text)}.tip-icon{flex-shrink:0;font-size:1rem;margin-top:2px}
+  .warn-box{background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.2);border-radius:8px;padding:1rem 1.3rem;margin-bottom:1.3rem;font-size:.87rem;display:flex;gap:.8rem;line-height:1.7;color:var(--muted)}
+  .warn-box strong{color:var(--text)}
+  .technique-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.8rem 0}
+  .technique-chip{background:var(--surface2);border:1px solid var(--border);border-radius:5px;padding:.4rem .7rem;font-size:.78rem;color:var(--muted);text-align:center}
+  .stage-nav{display:flex;gap:.4rem;margin-bottom:2rem;flex-wrap:wrap}
+  .stage-pill{font-size:.72rem;font-weight:600;padding:5px 12px;border-radius:20px;border:1px solid var(--border);color:var(--muted);background:var(--surface);letter-spacing:.03em}
+  .stage-pill.active{background:var(--accent);border-color:var(--accent);color:white}
+  .stage-pill.done{background:rgba(62,207,142,.12);border-color:var(--achieved);color:var(--achieved)}
+  .task-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.6rem;margin-bottom:1.2rem}
+  .task-card h3{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:.6rem}
+  .task-desc{font-size:.88rem;color:var(--muted);margin-bottom:1.1rem;line-height:1.7}
+  .task-desc strong{color:var(--text)}
+  .checklist{background:var(--surface2);border-radius:6px;padding:.9rem 1.1rem;margin-bottom:1.1rem}
+  .checklist-title{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
+  .checklist ul{padding-left:1.1rem;font-size:.83rem;color:var(--muted)}.checklist ul li{margin-bottom:.3rem}.checklist ul li strong{color:var(--text)}
+  textarea{width:100%;font-family:'Source Sans 3',sans-serif;font-size:.92rem;line-height:1.75;background:var(--bg);color:var(--text);border:1.5px solid var(--border);border-radius:7px;padding:1rem 1.1rem;resize:vertical;min-height:160px;outline:none;transition:border-color .2s}
+  textarea:focus{border-color:var(--accent)}textarea.tall{min-height:240px}textarea.essay{min-height:400px}
+  .word-count{text-align:right;font-size:.75rem;color:var(--muted);margin-top:.4rem}
+  .word-count span{font-weight:600;color:var(--accent)}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:.88rem;padding:.75rem 1.7rem;border:none;border-radius:6px;cursor:pointer;transition:transform .15s,box-shadow .15s;letter-spacing:.02em}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.3)}.btn:active{transform:translateY(0)}
+  .btn-primary{background:var(--accent);color:white}.btn-gold{background:var(--gold);color:#1a1200}
+  .btn-outline{background:transparent;color:var(--text);border:1.5px solid var(--border)}.btn-green{background:var(--achieved);color:#001a0e}
+  .step-nav{display:flex;gap:.8rem;margin-top:2rem;flex-wrap:wrap;align-items:center}
+  .api-setup{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:1.4rem 1.6rem;margin-bottom:2rem}
+  .api-setup-title{font-size:.8rem;font-weight:600;color:var(--gold);margin-bottom:.4rem;display:flex;align-items:center;gap:.5rem}
+  .api-setup p{font-size:.82rem;color:var(--muted);margin-bottom:.8rem;line-height:1.65}
+  .api-setup a{color:var(--accent)}
+  .api-row{display:flex;gap:.6rem}
+  .api-setup input{flex:1;background:var(--bg);border:1.5px solid var(--border);border-radius:6px;padding:.6rem .9rem;color:var(--text);font-family:monospace;font-size:.85rem;outline:none}
+  .api-setup input:focus{border-color:var(--accent)}
+  .api-status{font-size:.75rem;margin-top:.4rem;color:var(--muted);min-height:1.2em}
+  .api-status.ok{color:var(--achieved)}.api-status.err{color:var(--red)}
+  .feedback-panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.8rem;margin-top:1.5rem;display:none}
+  .feedback-panel.visible{display:block;animation:fadeUp .4s ease both}
+  .feedback-header{display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+  .feedback-header h3{font-family:'Playfair Display',serif;font-size:1.1rem}
+  .grade-badge{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;font-size:.8rem;padding:5px 13px;border-radius:4px;margin-bottom:1.2rem;letter-spacing:.05em;text-transform:uppercase}
+  .grade-badge.not-achieved{background:rgba(248,113,113,.15);color:var(--red);border:1px solid rgba(248,113,113,.3)}
+  .grade-badge.achieved{background:rgba(62,207,142,.15);color:var(--achieved);border:1px solid rgba(62,207,142,.3)}
+  .grade-badge.merit{background:rgba(79,156,249,.15);color:var(--merit);border:1px solid rgba(79,156,249,.3)}
+  .grade-badge.excellence{background:rgba(240,192,64,.15);color:var(--gold);border:1px solid rgba(240,192,64,.3)}
+  .score-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1.3rem}
+  .score-chip{background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:.8rem 1rem}
+  .chip-label{font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+  .chip-val{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700}
+  .chip-val.not-achieved{color:var(--red)}.chip-val.achieved{color:var(--achieved)}.chip-val.merit{color:var(--merit)}.chip-val.excellence{color:var(--gold)}
+  .fb-body h4{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:1.2rem 0 .5rem}
+  .fb-body p{font-size:.9rem;color:var(--muted);line-height:1.8}
+  .loading-indicator{display:flex;align-items:center;gap:.8rem;padding:1rem 0;font-size:.88rem;color:var(--muted)}
+  .spinner{width:18px;height:18px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  hr{border:none;border-top:1px solid var(--border);margin:2rem 0}
+  .final-center{text-align:center;padding:3rem 0 2rem}.trophy{font-size:4rem;margin-bottom:1rem}
+  @media(max-width:580px){.grade-grid{grid-template-columns:1fr}.score-row{grid-template-columns:1fr}.technique-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Critical <span>Response</span></div>
+  <div class="standard-tag">AS91480 · 3.9 · Level 3</div>
+</header>
+<div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
+
+<!-- S0: WELCOME -->
+<div class="screen active" id="s0">
+  <div class="hero">
+    <p class="eyebrow">NCEA Level 3 English · AS91480 · 3.9</p>
+    <h1>Respond <em>critically</em> to visual &amp; oral texts</h1>
+    <p class="hero-sub">Step-by-step essay practice with AI feedback on your introduction, each body paragraph, your conclusion, and the full essay.</p>
+    <div class="grade-grid">
+      <div class="grade-card achieved"><div class="grade-name">Achieved</div><div class="grade-desc">Evaluative interpretations and judgements. Detailed exploration of significant aspects, supported by evidence.</div></div>
+      <div class="grade-card merit"><div class="grade-name">Merit</div><div class="grade-desc">Discerning and informed interpretations. Convincing judgements with specific, integrated evidence throughout.</div></div>
+      <div class="grade-card excellence"><div class="grade-name">Excellence</div><div class="grade-desc">Sophisticated, insightful, or original interpretations. Perceptive judgements. Full exploration of significance.</div></div>
+    </div>
+    <button class="btn btn-primary" onclick="goTo(1)">Start Learning →</button>
+  </div>
+</div>
+
+<!-- S1: UNDERSTANDING THE STANDARD -->
+<div class="screen" id="s1">
+  <div class="container">
+    <div class="section-label">Step 1 of 8 · Understanding the Standard</div>
+    <h2>What does this standard require?</h2>
+    <p class="sub-heading">Understand what markers are looking for before you write a word.</p>
+    <div class="explainer">
+      <h3>The core task</h3>
+      <p>You must <strong>respond critically</strong> to <strong>significant aspects</strong> of a visual or oral text — for example a film, documentary, advertisement, or speech. This means making <strong>interpretations and judgements</strong> about how the text creates meaning. It does <em>not</em> mean describing what happens or giving background about the director.</p>
+    </div>
+    <div class="explainer green">
+      <h3>Close viewing/listening — techniques you analyse</h3>
+      <p>You identify how visual and oral language features create meaning and affect the audience. Common techniques:</p>
+      <div class="technique-grid">
+        <div class="technique-chip">Camera work</div><div class="technique-chip">Lighting</div><div class="technique-chip">Sound / Music</div>
+        <div class="technique-chip">Dialogue</div><div class="technique-chip">Editing</div><div class="technique-chip">Symbolism</div>
+        <div class="technique-chip">Composition</div><div class="technique-chip">Body language</div><div class="technique-chip">Costume / Props</div>
+        <div class="technique-chip">Narration</div><div class="technique-chip">Structure</div><div class="technique-chip">Special effects</div>
+      </div>
+      <p style="margin-top:.8rem">For each technique your analysis must show: <strong>technique → effect → meaning/significance</strong>.</p>
+    </div>
+    <div class="explainer gold">
+      <h3>What separates Achieved, Merit, and Excellence</h3>
+      <ul>
+        <li><strong>Achieved:</strong> Evaluative interpretations — go beyond describing to explain what something means or does. Evidence present and relevant. Detailed exploration of significant aspects.</li>
+        <li><strong>Merit:</strong> Discerning and informed — deeper understanding of craft. Evidence specific and integrated. Judgements convincing. Techniques begin to be shown working together.</li>
+        <li><strong>Excellence:</strong> Sophisticated, insightful, or original. Perceptive judgements. Significance fully explored. Multiple techniques shown converging toward the director's vision and the text's central ideas.</li>
+      </ul>
+    </div>
+    <div class="explainer">
+      <h3>Do techniques need to work together?</h3>
+      <ul>
+        <li><strong>At Achieved:</strong> Not strictly required — but showing aspects working together strengthens your response considerably, because it demonstrates each aspect is truly <em>significant</em> to the text as a whole, not just in isolation. A response that only lists isolated techniques risks feeling like a list, not critical analysis.</li>
+        <li><strong>At Merit:</strong> Much more important. "Discerning and informed" interpretations naturally involve recognising how techniques combine, showing you understand the deliberate craft of the text-maker.</li>
+        <li><strong>At Excellence:</strong> Almost essential. Sophisticated interpretations connect techniques to bigger ideas — director's vision, themes, cumulative audience effect — which requires seeing elements working in concert.</li>
+      </ul>
+    </div>
+    <div class="step-nav">
+      <button class="btn btn-primary" onclick="goTo(2)">Next: Essay Structure →</button>
+    </div>
+  </div>
+</div>
+
+<!-- S2: ESSAY STRUCTURE -->
+<div class="screen" id="s2">
+  <div class="container">
+    <div class="section-label">Step 2 of 8 · Essay Structure</div>
+    <h2>How to structure your response</h2>
+    <p class="sub-heading">A clear structure makes your critical thinking visible to the marker.</p>
+    <div class="explainer">
+      <h3>Introduction</h3>
+      <ul>
+        <li>Name the text(s) and creator</li>
+        <li>State the <strong>significant aspects</strong> you will analyse</li>
+        <li>Establish your <strong>controlling idea</strong> — what is the text doing at a deeper level?</li>
+        <li>Signal how the techniques you'll discuss contribute to that idea</li>
+        <li><strong>No plot summary. No background about the director.</strong></li>
+      </ul>
+    </div>
+    <div class="explainer green">
+      <h3>Body Paragraphs (2–3)</h3>
+      <ul>
+        <li><strong>Topic sentence:</strong> Name the technique and your claim about what it does</li>
+        <li><strong>Specific evidence:</strong> A particular scene, shot, or moment — not a general statement</li>
+        <li><strong>Effect on audience:</strong> What does the viewer experience? What meaning is created?</li>
+        <li><strong>Significance / link:</strong> Connect back to the controlling idea. How does it work with other techniques?</li>
+      </ul>
+      <p style="margin-top:.7rem;font-size:.85rem;color:var(--muted)">The higher the grade, the more your paragraphs should show techniques converging toward a shared purpose.</p>
+    </div>
+    <div class="explainer gold">
+      <h3>Conclusion</h3>
+      <ul>
+        <li>Synthesise your argument — don't just repeat topic sentences</li>
+        <li>Reflect on the significance of the text as a whole</li>
+        <li>At Merit/Excellence: show how the aspects work together to achieve the director's purpose</li>
+      </ul>
+    </div>
+    <div class="tip-box"><span class="tip-icon">💡</span><span><strong>TEEA structure for body paragraphs:</strong> <strong>T</strong>echnique/Topic sentence → <strong>E</strong>vidence (specific) → <strong>E</strong>ffect (on audience) → <strong>A</strong>nalysis/significance (connection to bigger idea).</span></div>
+    <div class="warn-box"><span class="tip-icon">⚠️</span><span><strong>Common mistakes:</strong> Describing rather than interpreting. Quoting evidence without analysing it. Treating each technique as unrelated. Using vague language like "shows" or "demonstrates" without explaining <em>how</em> or <em>why</em>.</span></div>
+    <div class="step-nav">
+      <button class="btn btn-outline" onclick="goTo(1)">← Back</button>
+      <button class="btn btn-primary" onclick="goTo(3)">Next: Set Up AI Feedback →</button>
+    </div>
+  </div>
+</div>
+
+<!-- S3: API KEY -->
+<div class="screen" id="s3">
+  <div class="container">
+    <div class="section-label">Step 3 of 8 · Set Up AI Feedback</div>
+    <h2>Connect AI feedback</h2>
+    <p class="sub-heading">You need a free Anthropic API key to analyse your writing.</p>
+    <div class="explainer gold">
+      <h3>How to get your free API key (2 minutes)</h3>
+      <ul>
+        <li>Go to <a href="https://console.anthropic.com" target="_blank" style="color:var(--accent)">console.anthropic.com</a> and create a free account</li>
+        <li>Click <strong>API Keys</strong> in the left menu → <strong>Create Key</strong> → copy it</li>
+        <li>New accounts receive free credits — enough for many uses of this tool</li>
+        <li>Your key is stored only in your browser and sent directly to Anthropic — nowhere else</li>
+      </ul>
+    </div>
+    <div class="api-setup">
+      <div class="api-setup-title">🔑 Enter your Anthropic API key</div>
+      <p>Your key starts with <code style="color:var(--accent)">sk-ant-</code>. Saved in your browser only.</p>
+      <div class="api-row">
+        <input type="password" id="apiKeyInput" placeholder="sk-ant-api03-..." oninput="checkKey()" />
+        <button class="btn btn-outline" onclick="testKey()" style="white-space:nowrap">Test Key</button>
+      </div>
+      <div class="api-status" id="apiStatus"></div>
+    </div>
+    <div class="tip-box"><span class="tip-icon">🔒</span><span>Your key is stored in <strong>localStorage</strong> in your browser. It is sent directly to Anthropic's API when you request feedback — never through any other server.</span></div>
+    <div class="step-nav">
+      <button class="btn btn-outline" onclick="goTo(2)">← Back</button>
+      <button class="btn btn-primary" id="proceedBtn" onclick="goTo(4)" disabled style="opacity:.4">Continue to Writing →</button>
+    </div>
+  </div>
+</div>
+
+<!-- S4: INTRODUCTION -->
+<div class="screen" id="s4">
+  <div class="container">
+    <div class="section-label">Step 4 of 8 · Writing Practice</div>
+    <div class="stage-nav">
+      <div class="stage-pill active">Introduction</div><div class="stage-pill">Body ¶1</div><div class="stage-pill">Body ¶2</div><div class="stage-pill">Body ¶3</div><div class="stage-pill">Conclusion</div><div class="stage-pill">Full Essay</div>
+    </div>
+    <h2>Your Introduction</h2>
+    <p class="sub-heading">Establish your argument and signal your approach to the marker.</p>
+    <div class="task-card">
+      <h3>✍️ Write your introduction</h3>
+      <p class="task-desc">Paste or write your introduction below. This can be for any visual or oral text you are studying.</p>
+      <div class="checklist">
+        <div class="checklist-title">Your introduction should include</div>
+        <ul>
+          <li>The <strong>title and creator</strong> of the text(s)</li>
+          <li>The <strong>significant aspect(s)</strong> you will analyse</li>
+          <li>Your <strong>controlling idea</strong> — what is the text doing at a deeper level?</li>
+          <li>How the techniques <strong>contribute to that idea</strong></li>
+          <li><strong>No plot summary</strong> — get straight to your critical argument</li>
+        </ul>
+      </div>
+      <textarea class="tall" id="t-intro" oninput="wc('t-intro','wc-intro')" placeholder="Paste or write your introduction here..."></textarea>
+      <div class="word-count">Words: <span id="wc-intro">0</span></div>
+    </div>
+    <button class="btn btn-green" onclick="getFeedback('intro')">Get Feedback on Introduction 🔍</button>
+    <div class="feedback-panel" id="fp-intro">
+      <div class="feedback-header"><span style="font-size:1.3rem">📋</span><h3>Introduction Feedback</h3></div>
+      <div id="fc-intro"></div>
+    </div>
+    <div class="step-nav" id="nav-intro" style="display:none">
+      <button class="btn btn-outline" onclick="goTo(3)">← Back</button>
+      <button class="btn btn-primary" onclick="goTo(5)">Next: Body Paragraph 1 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- S5: BODY 1 -->
+<div class="screen" id="s5">
+  <div class="container">
+    <div class="section-label">Step 5 of 8 · Writing Practice</div>
+    <div class="stage-nav">
+      <div class="stage-pill done">Introduction</div><div class="stage-pill active">Body ¶1</div><div class="stage-pill">Body ¶2</div><div class="stage-pill">Body ¶3</div><div class="stage-pill">Conclusion</div><div class="stage-pill">Full Essay</div>
+    </div>
+    <h2>Body Paragraph 1</h2>
+    <p class="sub-heading">Your first main argument — technique, evidence, effect, significance.</p>
+    <div class="task-card">
+      <h3>✍️ Write your first body paragraph</h3>
+      <p class="task-desc">Focus on one technique or aspect. Analyse how it creates meaning and connect it to your controlling idea.</p>
+      <div class="checklist">
+        <div class="checklist-title">Strong body paragraphs include</div>
+        <ul>
+          <li><strong>Topic sentence:</strong> Name the technique and your claim</li>
+          <li><strong>Specific evidence:</strong> A particular scene or moment — not a general statement</li>
+          <li><strong>Effect on audience:</strong> What does the viewer feel or understand?</li>
+          <li><strong>Significance:</strong> Why does this matter? Link to the text's bigger purpose</li>
+          <li><strong>For Merit/Excellence:</strong> Connect to other techniques or show aspects working together</li>
+        </ul>
+      </div>
+      <textarea class="tall" id="t-b1" oninput="wc('t-b1','wc-b1')" placeholder="Paste or write your first body paragraph here..."></textarea>
+      <div class="word-count">Words: <span id="wc-b1">0</span></div>
+    </div>
+    <button class="btn btn-green" onclick="getFeedback('b1')">Get Feedback on Paragraph 1 🔍</button>
+    <div class="feedback-panel" id="fp-b1">
+      <div class="feedback-header"><span style="font-size:1.3rem">📋</span><h3>Body Paragraph 1 Feedback</h3></div>
+      <div id="fc-b1"></div>
+    </div>
+    <div class="step-nav" id="nav-b1" style="display:none">
+      <button class="btn btn-outline" onclick="goTo(4)">← Back</button>
+      <button class="btn btn-primary" onclick="goTo(6)">Next: Body Paragraph 2 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- S6: BODY 2 -->
+<div class="screen" id="s6">
+  <div class="container">
+    <div class="section-label">Step 6 of 8 · Writing Practice</div>
+    <div class="stage-nav">
+      <div class="stage-pill done">Introduction</div><div class="stage-pill done">Body ¶1</div><div class="stage-pill active">Body ¶2</div><div class="stage-pill">Body ¶3</div><div class="stage-pill">Conclusion</div><div class="stage-pill">Full Essay</div>
+    </div>
+    <h2>Body Paragraph 2</h2>
+    <p class="sub-heading">Deepen your argument — and begin showing how techniques work together.</p>
+    <div class="task-card">
+      <h3>✍️ Write your second body paragraph</h3>
+      <p class="task-desc">Analyse a second technique. Try to <strong>connect this paragraph back to your first</strong> — show the director using multiple elements toward the same purpose.</p>
+      <div class="checklist">
+        <div class="checklist-title">Push toward Merit / Excellence here</div>
+        <ul>
+          <li>Does your evidence go beyond general description to a <strong>specific moment</strong>?</li>
+          <li>Do you explain the <strong>effect</strong> on the viewer, not just identify the technique?</li>
+          <li>Do you <strong>connect</strong> this technique to paragraph 1? (Even briefly at Achieved)</li>
+          <li>Does your interpretation show you understand <strong>why</strong> the director made this choice?</li>
+        </ul>
+      </div>
+      <textarea class="tall" id="t-b2" oninput="wc('t-b2','wc-b2')" placeholder="Paste or write your second body paragraph here..."></textarea>
+      <div class="word-count">Words: <span id="wc-b2">0</span></div>
+    </div>
+    <button class="btn btn-green" onclick="getFeedback('b2')">Get Feedback on Paragraph 2 🔍</button>
+    <div class="feedback-panel" id="fp-b2">
+      <div class="feedback-header"><span style="font-size:1.3rem">📋</span><h3>Body Paragraph 2 Feedback</h3></div>
+      <div id="fc-b2"></div>
+    </div>
+    <div class="step-nav" id="nav-b2" style="display:none">
+      <button class="btn btn-outline" onclick="goTo(5)">← Back</button>
+      <button class="btn btn-primary" onclick="goTo(7)">Next: Body Paragraph 3 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- S7: BODY 3 -->
+<div class="screen" id="s7">
+  <div class="container">
+    <div class="section-label">Step 6b of 8 · Writing Practice</div>
+    <div class="stage-nav">
+      <div class="stage-pill done">Introduction</div><div class="stage-pill done">Body ¶1</div><div class="stage-pill done">Body ¶2</div><div class="stage-pill active">Body ¶3</div><div class="stage-pill">Conclusion</div><div class="stage-pill">Full Essay</div>
+    </div>
+    <h2>Body Paragraph 3 <span style="font-size:1rem;color:var(--muted);font-family:'Source Sans 3'">(optional)</span></h2>
+    <p class="sub-heading">If you have a third aspect — this is where you build to your strongest point.</p>
+    <div class="tip-box"><span class="tip-icon">💡</span><span><strong>Two strong paragraphs</strong> can score higher than three weak ones. If you have a genuine third aspect, include it. If not, skip to the Conclusion.</span></div>
+    <div class="task-card">
+      <h3>✍️ Write your third body paragraph (optional)</h3>
+      <p class="task-desc">If aiming for Merit or Excellence, this is a great place to bring your three aspects together and show them converging toward the text's central purpose.</p>
+      <textarea class="tall" id="t-b3" oninput="wc('t-b3','wc-b3')" placeholder="Paste or write your third body paragraph here, or leave blank and skip to Conclusion..."></textarea>
+      <div class="word-count">Words: <span id="wc-b3">0</span></div>
+    </div>
+    <button class="btn btn-green" onclick="getFeedback('b3')">Get Feedback on Paragraph 3 🔍</button>
+    <div class="feedback-panel" id="fp-b3">
+      <div class="feedback-header"><span style="font-size:1.3rem">📋</span><h3>Body Paragraph 3 Feedback</h3></div>
+      <div id="fc-b3"></div>
+    </div>
+    <div class="step-nav" id="nav-b3" style="display:none">
+      <button class="btn btn-outline" onclick="goTo(6)">← Back</button>
+      <button class="btn btn-primary" onclick="goTo(8)">Next: Conclusion →</button>
+    </div>
+    <div class="step-nav">
+      <button class="btn btn-outline" onclick="goTo(8)" style="font-size:.8rem;padding:.5rem 1rem">Skip — go to Conclusion →</button>
+    </div>
+  </div>
+</div>
+
+<!-- S8: CONCLUSION -->
+<div class="screen" id="s8">
+  <div class="container">
+    <div class="section-label">Step 7 of 8 · Writing Practice</div>
+    <div class="stage-nav">
+      <div class="stage-pill done">Introduction</div><div class="stage-pill done">Body ¶1</div><div class="stage-pill done">Body ¶2</div><div class="stage-pill done">Body ¶3</div><div class="stage-pill active">Conclusion</div><div class="stage-pill">Full Essay</div>
+    </div>
+    <h2>Your Conclusion</h2>
+    <p class="sub-heading">Synthesise your argument — don't just repeat what you've already said.</p>
+    <div class="task-card">
+      <h3>✍️ Write your conclusion</h3>
+      <p class="task-desc">This is your opportunity to show the full significance of your analysis and leave the marker with a strong final impression.</p>
+      <div class="checklist">
+        <div class="checklist-title">Strong conclusions</div>
+        <ul>
+          <li>Bring together the aspects you discussed — show how they work as a whole</li>
+          <li>Reflect on the overall <strong>significance</strong> of the text and the director's purpose</li>
+          <li><strong>Merit/Excellence:</strong> show techniques converging toward a single idea or effect</li>
+          <li>Do <strong>not</strong> introduce new evidence or techniques</li>
+          <li>Do <strong>not</strong> just list your topic sentences again</li>
+        </ul>
+      </div>
+      <textarea id="t-conc" oninput="wc('t-conc','wc-conc')" placeholder="Paste or write your conclusion here..."></textarea>
+      <div class="word-count">Words: <span id="wc-conc">0</span></div>
+    </div>
+    <button class="btn btn-green" onclick="getFeedback('conc')">Get Feedback on Conclusion 🔍</button>
+    <div class="feedback-panel" id="fp-conc">
+      <div class="feedback-header"><span style="font-size:1.3rem">📋</span><h3>Conclusion Feedback</h3></div>
+      <div id="fc-conc"></div>
+    </div>
+    <div class="step-nav" id="nav-conc" style="display:none">
+      <button class="btn btn-outline" onclick="goTo(7)">← Back</button>
+      <button class="btn btn-gold" onclick="goTo(9)">Final Step: Full Essay Feedback →</button>
+    </div>
+  </div>
+</div>
+
+<!-- S9: FULL ESSAY -->
+<div class="screen" id="s9">
+  <div class="container">
+    <div class="section-label">Step 8 of 8 · Full Essay Review</div>
+    <div class="stage-nav">
+      <div class="stage-pill done">Introduction</div><div class="stage-pill done">Body ¶1</div><div class="stage-pill done">Body ¶2</div><div class="stage-pill done">Body ¶3</div><div class="stage-pill done">Conclusion</div><div class="stage-pill active">Full Essay</div>
+    </div>
+    <h2>Full Essay — Overall Assessment</h2>
+    <p class="sub-heading">Paste your complete essay for a holistic grade assessment against the AS91480 criteria.</p>
+    <div class="tip-box"><span class="tip-icon">🎯</span><span>This is the most important feedback. The AI assesses your <strong>complete essay holistically</strong> — the sustained argument, how aspects work together, and the overall grade it would likely achieve.</span></div>
+    <div class="task-card">
+      <h3>✍️ Paste your complete essay</h3>
+      <p class="task-desc">Paste your full essay — introduction, all body paragraphs, and conclusion. You can paste a revised version that incorporates earlier feedback.</p>
+      <textarea class="essay" id="t-essay" oninput="wc('t-essay','wc-essay')" placeholder="Paste your complete essay here..."></textarea>
+      <div class="word-count">Words: <span id="wc-essay">0</span></div>
+    </div>
+    <button class="btn btn-gold" onclick="getFullFeedback()">Get Full Essay Feedback 🔍</button>
+    <div class="feedback-panel" id="fp-essay">
+      <div class="feedback-header"><span style="font-size:1.3rem">🏆</span><h3>Full Essay Assessment</h3></div>
+      <div id="fc-essay"></div>
+    </div>
+    <div class="step-nav" id="nav-essay" style="display:none">
+      <button class="btn btn-outline" onclick="goTo(8)">← Back</button>
+      <button class="btn btn-primary" onclick="goTo(10)">Finish →</button>
+    </div>
+  </div>
+</div>
+
+<!-- S10: DONE -->
+<div class="screen" id="s10">
+  <div class="container">
+    <div class="final-center">
+      <div class="trophy">🎓</div>
+      <h2>Well done — essay practice complete!</h2>
+      <p style="color:var(--muted);max-width:520px;margin:1rem auto 2.5rem;font-size:.95rem;line-height:1.8">You've worked through the standard, received feedback on every section, and had your full essay assessed. Use the notes below before your assessment.</p>
+    </div>
+    <div class="explainer gold">
+      <h3>Key reminders for your assessment</h3>
+      <ul>
+        <li><strong>Never describe — always interpret.</strong> Don't say what happens; say what it means and why the director made that choice.</li>
+        <li><strong>Be specific.</strong> Name the exact scene, shot, or moment. Vague evidence limits you to Achieved at best.</li>
+        <li><strong>Show techniques working together.</strong> Even at Achieved, briefly connecting aspects shows the text is a constructed whole.</li>
+        <li><strong>Use TEEA:</strong> Technique → Evidence → Effect → Analysis/significance in every body paragraph.</li>
+        <li><strong>Synthesise, don't summarise</strong> in your conclusion — reflect on the text's significance as a whole.</li>
+        <li><strong>No background information.</strong> The standard requires close reading of the text, not research about the director.</li>
+      </ul>
+    </div>
+    <div class="tip-box"><span class="tip-icon">🔄</span><span>Use this tool as many times as you like — paste revised drafts to see how your feedback changes. Revising and resubmitting practises exactly the thinking skills this standard rewards.</span></div>
+    <div class="step-nav" style="justify-content:center;margin-top:2.5rem">
+      <button class="btn btn-primary" onclick="goTo(0)">Start Again</button>
+      <button class="btn btn-outline" onclick="goTo(9)">← Redo Full Essay</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const screenIds=['s0','s1','s2','s3','s4','s5','s6','s7','s8','s9','s10'];
+const progress=[0,10,20,30,40,52,64,74,82,92,100];
+function goTo(n){screenIds.forEach(id=>document.getElementById(id).classList.remove('active'));document.getElementById(screenIds[n]).classList.add('active');document.getElementById('prog').style.width=progress[n]+'%';window.scrollTo({top:0,behavior:'smooth'})}
+function wc(tid,cid){const t=document.getElementById(tid).value.trim();document.getElementById(cid).textContent=t?t.split(/\s+/).length:0}
+function getKey(){return localStorage.getItem('anthropic_key')||''}
+function checkKey(){const v=document.getElementById('apiKeyInput').value.trim();if(v)localStorage.setItem('anthropic_key',v);const btn=document.getElementById('proceedBtn');const ok=v.startsWith('sk-ant-')||v.startsWith('sk-');btn.disabled=!ok;btn.style.opacity=ok?'1':'.4';document.getElementById('apiStatus').textContent=ok?'':'Key should start with sk-ant-...'}
+async function testKey(){const key=document.getElementById('apiKeyInput').value.trim();if(!key){document.getElementById('apiStatus').textContent='Please enter a key first.';return}const s=document.getElementById('apiStatus');s.textContent='Testing...';s.className='api-status';try{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:20,messages:[{role:'user',content:'Hi'}]})});if(r.ok){s.textContent='✓ Key works! You\'re ready to go.';s.className='api-status ok';localStorage.setItem('anthropic_key',key);document.getElementById('proceedBtn').disabled=false;document.getElementById('proceedBtn').style.opacity='1'}else{const d=await r.json();s.textContent='✗ '+(d.error?.message||'Invalid key');s.className='api-status err'}}catch(e){s.textContent='✗ Connection error — check your key and try again.';s.className='api-status err'}}
+window.addEventListener('DOMContentLoaded',()=>{const saved=getKey();if(saved){document.getElementById('apiKeyInput').value=saved;checkKey()}});
+async function callClaude(system,user){const key=getKey();if(!key)throw new Error('No API key. Please go back to Step 3.');const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system,messages:[{role:'user',content:user}]})});if(!r.ok){const d=await r.json();throw new Error(d.error?.message||'API error')}const d=await r.json();return d.content?.[0]?.text||''}
+
+const MARKER_SYSTEM=`You are an expert NCEA New Zealand marker for AS91480 (Level 3 English 3.9): Respond critically to significant aspects of visual and/or oral text(s) through close reading, supported by evidence.
+
+Grade descriptors:
+- Not Achieved: Descriptive rather than interpretive. Little evaluative judgement. Evidence missing or very general.
+- Achieved: Evaluative interpretations and judgements. Detailed exploration of significant aspects. Evidence supports reading. Aspects may be discussed somewhat independently but shown to be significant to the text as a whole.
+- Merit: Discerning and informed interpretations. Convincing judgements. Specific evidence integrated into analysis. Techniques beginning to be shown working together toward shared purpose.
+- Excellence: Sophisticated, insightful, and/or original interpretations. Perceptive judgements. Full exploration of significance. Multiple techniques clearly shown converging toward director's vision, themes, audience effect.
+
+Critical nuance on aspects working together:
+- Achieved: Not strictly required, but strengthens response considerably. A response only listing isolated techniques risks feeling like a list not critical analysis.
+- Merit: Much more important — discerning interpretations naturally involve recognising how techniques combine.
+- Excellence: Almost essential — sophisticated interpretations must connect techniques to bigger ideas requiring elements seen in concert.
+
+Respond ONLY in this exact JSON (no markdown, no extra text):
+{"grade":"Not Achieved|Achieved|Merit|Excellence","interpretation":"Not Achieved|Achieved|Merit|Excellence","evidence":"Not Achieved|Achieved|Merit|Excellence","aspects_working_together":"Not Achieved|Achieved|Merit|Excellence","strengths":"2-3 sentences on what the student did well","improvements":"2-3 specific actionable improvements with examples of language they could use","grade_gap":"1-2 sentences on the single most important thing needed to reach the next grade","encouragement":"1 short encouraging sentence"}`;
+
+const SECTION_CTX={intro:'This is the INTRODUCTION to a critical response essay for AS91480.',b1:'This is BODY PARAGRAPH 1 of a critical response essay for AS91480.',b2:'This is BODY PARAGRAPH 2 of a critical response essay for AS91480.',b3:'This is BODY PARAGRAPH 3 of a critical response essay for AS91480.',conc:'This is the CONCLUSION of a critical response essay for AS91480.'};
+
+function renderFeedback(panelId,contentId,raw){const panel=document.getElementById(panelId);const content=document.getElementById(contentId);let p;try{p=JSON.parse(raw)}catch{content.innerHTML=`<p style="color:var(--muted);font-size:.9rem">${raw}</p>`;panel.classList.add('visible');return}
+const gc=g=>g.toLowerCase().replace(/ /g,'-');
+content.innerHTML=`<div class="grade-badge ${gc(p.grade)}">${p.grade==='Not Achieved'?'✗':p.grade==='Excellence'?'★':'✓'} ${p.grade}</div><div class="score-row"><div class="score-chip"><div class="chip-label">Interpretation</div><div class="chip-val ${gc(p.interpretation)}">${p.interpretation}</div></div><div class="score-chip"><div class="chip-label">Evidence</div><div class="chip-val ${gc(p.evidence)}">${p.evidence}</div></div><div class="score-chip"><div class="chip-label">Aspects Together</div><div class="chip-val ${gc(p.aspects_working_together)}">${p.aspects_working_together}</div></div></div><div class="fb-body"><h4>✨ Strengths</h4><p>${p.strengths}</p><h4>🎯 How to improve</h4><p>${p.improvements}</p><h4>⬆️ To reach the next grade</h4><p>${p.grade_gap}</p><h4>💬 Keep going</h4><p>${p.encouragement}</p></div>`;
+panel.classList.add('visible')}
+
+async function getFeedback(section){const ids={intro:'t-intro',b1:'t-b1',b2:'t-b2',b3:'t-b3',conc:'t-conc'};const navIds={intro:'nav-intro',b1:'nav-b1',b2:'nav-b2',b3:'nav-b3',conc:'nav-conc'};const text=document.getElementById(ids[section]).value.trim();if(text.length<30){alert('Please write something before requesting feedback!');return}const panelId='fp-'+section;const contentId='fc-'+section;const panel=document.getElementById(panelId);const content=document.getElementById(contentId);panel.classList.add('visible');content.innerHTML='<div class="loading-indicator"><div class="spinner"></div> Analysing against AS91480 criteria...</div>';try{const result=await callClaude(MARKER_SYSTEM,`${SECTION_CTX[section]}\n\nStudent writing:\n${text}`);renderFeedback(panelId,contentId,result);document.getElementById(navIds[section]).style.display='flex'}catch(e){content.innerHTML=`<p style="color:var(--red);font-size:.9rem">Error: ${e.message}</p>`}}
+
+async function getFullFeedback(){const text=document.getElementById('t-essay').value.trim();if(text.length<100){alert('Please paste your complete essay before requesting feedback!');return}const panel=document.getElementById('fp-essay');const content=document.getElementById('fc-essay');panel.classList.add('visible');content.innerHTML='<div class="loading-indicator"><div class="spinner"></div> Assessing your full essay holistically — this may take a moment...</div>';const FULL=MARKER_SYSTEM+`\n\nFor full essay assessment also consider: overall coherence and sustained critical argument; whether introduction sets up argument body paragraphs develop; whether conclusion synthesises not just summarises; cumulative effect of evidence across whole essay; how well aspects are shown working together across the essay as a whole.`;try{const result=await callClaude(FULL,`This is a COMPLETE ESSAY for AS91480 Level 3 English. Assess it holistically.\n\nEssay:\n${text}`);renderFeedback('fp-essay','fc-essay',result);document.getElementById('nav-essay').style.display='flex'}catch(e){content.innerHTML=`<p style="color:var(--red);font-size:.9rem">Error: ${e.message}</p>`}}
+</script>
+</body>
+</html>
